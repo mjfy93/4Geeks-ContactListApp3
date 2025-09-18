@@ -13,7 +13,7 @@ export default function App() {
         <Links />
       </head>
       <body>
-        <Navbar />
+        
 
         <main className="container mt-4">
           <Outlet />

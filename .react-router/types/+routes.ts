@@ -16,12 +16,15 @@ type Pages = {
   "/addContact": {
     params: {};
   };
+  "/editContact": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.jsx": {
     id: "root";
-    page: "/" | "/addContact";
+    page: "/" | "/addContact" | "/editContact";
   };
   "routes/_index.jsx": {
     id: "routes/_index";
@@ -30,5 +33,9 @@ type RouteFiles = {
   "routes/addContact.jsx": {
     id: "routes/addContact";
     page: "/addContact";
+  };
+  "routes/editContact.jsx": {
+    id: "routes/editContact";
+    page: "/editContact";
   };
 };
