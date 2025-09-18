@@ -1,4 +1,5 @@
 import { Form, useLocation, redirect } from "react-router";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 export async function action({ request }) {
     const formData = await request.formData()
@@ -25,7 +26,7 @@ export default function EditContact() {
     const location = useLocation()
     const contact = location.state?.contact
     const id = location.state?.id
-    
+
 
 
     return (
@@ -34,13 +35,17 @@ export default function EditContact() {
 
             {contact && <>
                 <h1>Edit Contact</h1>
-                <input type="hidden" name="idNum" defaultValue={id} />
-                <input className="form-control" type="text" name="name" defaultValue={contact.name} />
-                <input className="form-control" type="text" name="phone" defaultValue={contact.phone} />
-                <input className="form-control" type="text" name="email" defaultValue={contact.email} />
-                <input className="form-control" type="text" name="address" defaultValue={contact.address} />
-                <button type="submit" className="btn btn-info">Submit Changes</button>
-                <a href="/">or go back to the contact list</a>
+                <div class=" m-1 p-1 bg-light border border-dark">
+                    <input type="hidden" name="idNum" defaultValue={id} />
+                    <input className="form-control m-1" type="text" name="name" defaultValue={contact.name} />
+                    <input className="form-control m-1" type="text" name="phone" defaultValue={contact.phone} />
+                    <input className="form-control m-1" type="text" name="email" defaultValue={contact.email} />
+                    <input className="form-control m-1" type="text" name="address" defaultValue={contact.address} />
+                    <div className="d-grid">
+                        <button type="submit" className="btn btn-info">Submit Changes</button>
+                        <a href="/">or go back to the contact list</a>
+                    </div>
+                </div>
             </>
             }
         </Form>

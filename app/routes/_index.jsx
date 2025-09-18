@@ -2,6 +2,8 @@ import { useLoaderData, Form, Link } from "react-router"
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUser, faPhone, faEnvelope, faLocationPin, faTrash, faPencil } from '@fortawesome/free-solid-svg-icons';
 import Navbar from "../components/Navbar";
+import 'bootstrap/dist/css/bootstrap.min.css';
+
 
 
 
@@ -23,6 +25,8 @@ export async function loader() {
 }
 export async function action({ request }) {
   const formData = await request.formData();
+  
+  
 
   const idNum = formData.get('idNum')
   await fetch(`https://playground.4geeks.com/contact/agendas/mjfy93/contacts/${idNum}`, {
@@ -31,6 +35,7 @@ export async function action({ request }) {
   return null;
 
 }
+
 
 
 
@@ -50,10 +55,10 @@ export default function Home() {
           <div className="d-grid gap-2 d-flex justify-content-end">
             <Form method="delete">
               <input type="hidden" name="idNum" value={e.id} />
-              <button type="submit" className="btn btn-info"><FontAwesomeIcon icon={faTrash}></FontAwesomeIcon> </button>
+              <button type="submit" className="btn btn-info" ><FontAwesomeIcon icon={faTrash}></FontAwesomeIcon> </button>
             </Form>
             <button type="submit" className="btn btn-info " >
-              <Link to='/editContact' state={{id: e.id, contact: e}}><FontAwesomeIcon icon={faPencil} /></Link>
+              <Link to='/editContact' state={{id: e.id, contact: e}}><FontAwesomeIcon icon={faPencil} className="link-dark"/></Link>
             </button>
           </div>
           <div className="row " >
